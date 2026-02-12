@@ -21,7 +21,9 @@
       "Php\\Package\\": "src"
     },
    "files": [
-    "src/Utils.php"
+    "src/Utils.php",
+   "src/Solution.php",
+   "src/CalculatorDistance.php"  
 ]
   },
   "autoload-dev": {

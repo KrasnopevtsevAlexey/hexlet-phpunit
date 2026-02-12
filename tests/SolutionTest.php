@@ -1,10 +1,10 @@
 <?php
-namespace App\Tests;
+
+namespace Php\Package\Tests;
 
 use PHPUnit\Framework\TestCase;
 
-require_once __DIR__ . '/../src/Solution.php';
-use function App\reverseString;
+use function Php\Package\reverseString;
 
 class SolutionTest extends TestCase
 {
@@ -19,15 +19,15 @@ class SolutionTest extends TestCase
     public function testReverseStringWithLongText(): void
     {
         // 1. Загружаем входные данные из фикстуры
-        $input = file_get_contents($this->getFixturePath('before.txt'));
-        
+        $input = (string)file_get_contents($this->getFixturePath('before.txt'));
+
         // 2. Загружаем ожидаемый результат из фикстуры
         // Используем trim(), так как редакторы часто добавляют лишний перевод строки в конец файла
-        $expected = trim(file_get_contents($this->getFixturePath('after.txt')));
-        
+        $expected = trim((string)file_get_contents($this->getFixturePath('after.txt')));
+
         // 3. Вызываем тестируемую функцию
         $actual = reverseString($input);
-        
+
         // 4. Проверяем результат (тоже с trim для надежности)
         $this->assertEquals($expected, trim($actual));
     }
